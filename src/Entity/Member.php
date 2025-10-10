@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Enum\MemberStatus;
 use App\Repository\MemberRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -29,7 +30,7 @@ class Member
     private ?\DateTimeImmutable $entryDate = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $status = null;
+    private ?MemberStatus $status = null;
 
     /**
      * @var Collection<int, Project>
@@ -102,12 +103,12 @@ class Member
         return $this;
     }
 
-    public function getStatus(): ?string
+    public function getStatus(): ?MemberStatus
     {
         return $this->status;
     }
 
-    public function setStatus(string $status): static
+    public function setStatus(MemberStatus $status): static
     {
         $this->status = $status;
 
