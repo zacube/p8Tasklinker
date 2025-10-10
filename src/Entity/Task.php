@@ -24,7 +24,7 @@ class Task
     #[ORM\Column(nullable: true)]
     private ?\DateTime $deadline = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, enumType: TaskStatus::class)]
     private ?TaskStatus $status = null;
 
     #[ORM\ManyToOne(inversedBy: 'tasks')]
