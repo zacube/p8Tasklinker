@@ -2,7 +2,7 @@
 
 namespace App\Enum;
 
-enum MemberStatus: string
+enum EmployeeStatus: string
 {
     case CDI = 'CDI';
     case CDD = 'CDD';

@@ -2,15 +2,14 @@
 
 namespace App\Entity;
 
-use App\Enum\MemberStatus;
-use App\Repository\MemberRepository;
+use App\Enum\EmployeeStatus;
+use App\Repository\EmployeeRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity(repositoryClass: MemberRepository::class)]
-#[ORM\Table(name: '`member`')]
-class Member
+#[ORM\Entity(repositoryClass: EmployeeRepository::class)]
+class Employee
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -30,7 +29,7 @@ class Member
     private ?\DateTimeImmutable $entryDate = null;
 
     #[ORM\Column(length: 255)]
-    private ?MemberStatus $status = null;
+    private ?EmployeeStatus $status = null;
 
     /**
      * @var Collection<int, Project>
@@ -103,12 +102,12 @@ class Member
         return $this;
     }
 
-    public function getStatus(): ?MemberStatus
+    public function getStatus(): ?EmployeeStatus
     {
         return $this->status;
     }
 
-    public function setStatus(MemberStatus $status): static
+    public function setStatus(EmployeeStatus $status): static
     {
         $this->status = $status;
 

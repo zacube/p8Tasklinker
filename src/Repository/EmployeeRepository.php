@@ -2,22 +2,22 @@
 
 namespace App\Repository;
 
-use App\Entity\Member;
+use App\Entity\Employee;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
- * @extends ServiceEntityRepository<Member>
+ * @extends ServiceEntityRepository<Employee>
  */
-class MemberRepository extends ServiceEntityRepository
+class EmployeeRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
-        parent::__construct($registry, Member::class);
+        parent::__construct($registry, Employee::class);
     }
 
     //    /**
-    //     * @return Member[] Returns an array of Member objects
+    //     * @return Employee[] Returns an array of Employee objects
     //     */
     //    public function findByExampleField($value): array
     //    {
@@ -31,7 +31,7 @@ class MemberRepository extends ServiceEntityRepository
     //        ;
     //    }
 
-    //    public function findOneBySomeField($value): ?Member
+    //    public function findOneBySomeField($value): ?Employee
     //    {
     //        return $this->createQueryBuilder('m')
     //            ->andWhere('m.exampleField = :val')

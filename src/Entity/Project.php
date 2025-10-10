@@ -22,9 +22,9 @@ class Project
     private ?bool $status = null;
 
     /**
-     * @var Collection<int, Member>
+     * @var Collection<int, Employee>
      */
-    #[ORM\ManyToMany(targetEntity: Member::class, inversedBy: 'projects')]
+    #[ORM\ManyToMany(targetEntity: Employee::class, inversedBy: 'projects')]
     private Collection $team;
 
     /**
@@ -69,14 +69,14 @@ class Project
     }
 
     /**
-     * @return Collection<int, Member>
+     * @return Collection<int, Employee>
      */
     public function getTeam(): Collection
     {
         return $this->team;
     }
 
-    public function addTeam(Member $team): static
+    public function addTeam(Employee $team): static
     {
         if (!$this->team->contains($team)) {
             $this->team->add($team);
@@ -85,7 +85,7 @@ class Project
         return $this;
     }
 
-    public function removeTeam(Member $team): static
+    public function removeTeam(Employee $team): static
     {
         $this->team->removeElement($team);
 

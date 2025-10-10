@@ -28,7 +28,7 @@ class Task
     private ?TaskStatus $status = null;
 
     #[ORM\ManyToOne(inversedBy: 'tasks')]
-    private ?member $holder = null;
+    private ?Employee $holder = null;
 
     #[ORM\ManyToOne(inversedBy: 'tasks')]
     private ?Project $project = null;
@@ -86,12 +86,12 @@ class Task
         return $this;
     }
 
-    public function getHolder(): ?member
+    public function getHolder(): ?Employee
     {
         return $this->holder;
     }
 
-    public function setHolder(?member $holder): static
+    public function setHolder(?Employee $holder): static
     {
         $this->holder = $holder;
 
