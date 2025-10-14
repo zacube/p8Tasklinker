@@ -1,20 +1,91 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello EmployeeController!{% endblock %}
+{% block title %}Liste des employés{{ parent() }}{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
-
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
-
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>C:/p8tasklinker/src/Controller/EmployeeController.php</code></li>
-        <li>Your template at <code>C:/p8tasklinker/templates/employee/index.html.twig</code></li>
-    </ul>
-</div>
+    <header>
+        <div id="current-user"></div>
+        <div id="title-page">
+            <h1>Équipe</h1>
+        </div>
+    </header>
+    <div id="content">
+        <table id="team-container">
+            <thead>
+            <tr>
+                <th>Prénom, Nom</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    <div class="employee-infos">
+                        <div class="employee-avatar">
+                            ND
+                        </div>
+                        <div class="employee-coords">
+                            <strong>Natalie Dillon</strong>
+                            <span>natalie@driblet.com</span>
+                        </div>
+                    </div>
+                </td>
+                <td>CDI</td>
+                <td>
+                    <a class="button button-edit-team" href="{{ path('app_employee_detail', {id: 1}) }}">
+                        Éditer
+                    </a>
+                    <a class="delete-team" href="#">
+                        Supprimer
+                    </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="employee-infos">
+                        <div class="employee-avatar">
+                            DB
+                        </div>
+                        <div class="employee-coords">
+                            <strong>Demi Baker</strong>
+                            <span>demi@driblet.com</span>
+                        </div>
+                    </div>
+                </td>
+                <td>CDD</td>
+                <td>
+                    <a class="button button-edit-team" href="{{ path('app_employee_detail', {id: 1}) }}">
+                        Éditer
+                    </a>
+                    <a class="delete-team" href="#">
+                        Supprimer
+                    </a>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <div class="employee-infos">
+                        <div class="employee-avatar">
+                            MD
+                        </div>
+                        <div class="employee-coords">
+                            <strong>Marie Dupont</strong>
+                            <span>marie@driblet.com</span>
+                        </div>
+                    </div>
+                </td>
+                <td>Freelance</td>
+                <td>
+                    <a class="button button-edit-team" href="{{ path('app_employee_detail', {id: 1}) }}">
+                        Éditer
+                    </a>
+                    <a class="delete-team" href="#">
+                        Supprimer
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
 {% endblock %}
