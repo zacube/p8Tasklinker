@@ -18,7 +18,7 @@ final class EmployeeController extends AbstractController
     }
 
     #[Route('/{id}/detail', name: 'detail')]
-    public function detail(Employee $employee): Response
+    public function detail(): Response
     {
         return $this->render('employee/detail.html.twig', [
         ]);
