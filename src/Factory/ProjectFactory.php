@@ -1,49 +1,28 @@
 <?php
-
 namespace App\Factory;
 
 use App\Entity\Project;
-use Zenstruck\Foundry\Persistence\PersistentProxyObjectFactory;
+use Faker\Factory as FakerFactory;
 
-/**
- * @extends PersistentProxyObjectFactory<Project>
- */
-final class ProjectFactory extends PersistentProxyObjectFactory
+class ProjectFactory
 {
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#factories-as-services
-     *
-     * @todo inject services if required
-     */
-    public function __construct()
+    public static function create(): Project
     {
+        $faker = FakerFactory::create();
+
+        $project = new Project();
+        $project->setName($faker->sentence(3));
+        $project->setStatus($faker->boolean(80)); // 80% de chance d'être "actif"
+
+        return $project;
     }
 
-    public static function class(): string
+    public static function createMany(int $count): array
     {
-        return Project::class;
-    }
-
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#model-factories
-     *
-     * @todo add your default values here
-     */
-    protected function defaults(): array|callable
-    {
-        return [
-            'name' => self::faker()->text(255),
-            'status' => self::faker()->boolean(),
-        ];
-    }
-
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#initialization
-     */
-    protected function initialize(): static
-    {
-        return $this
-            // ->afterInstantiate(function(Project $project): void {})
-        ;
+        $projects = [];
+        for ($i = 0; $i < $count; $i++) {
+            $projects[] = self::create();
+        }
+        return $projects;
     }
 }

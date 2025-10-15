@@ -1,50 +1,32 @@
 <?php
-
 namespace App\Factory;
 
 use App\Entity\Task;
 use App\Enum\TaskStatus;
-use Zenstruck\Foundry\Persistence\PersistentProxyObjectFactory;
+use Faker\Factory as FakerFactory;
 
-/**
- * @extends PersistentProxyObjectFactory<Task>
- */
-final class TaskFactory extends PersistentProxyObjectFactory
+class TaskFactory
 {
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#factories-as-services
-     *
-     * @todo inject services if required
-     */
-    public function __construct()
+    public static function create(): Task
     {
+        $faker = FakerFactory::create();
+
+        $task = new Task();
+        $task->setName($faker->sentence(4));
+        $task->setDescription($faker->paragraph());
+        $task->setDeadline($faker->dateTimeBetween('now', '+6 months'));
+        $statuses = TaskStatus::cases();
+        $task->setStatus($faker->randomElement($statuses));
+
+        return $task;
     }
 
-    public static function class(): string
+    public static function createMany(int $count): array
     {
-        return Task::class;
-    }
-
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#model-factories
-     *
-     * @todo add your default values here
-     */
-    protected function defaults(): array|callable
-    {
-        return [
-            'name' => self::faker()->text(255),
-            'status' => self::faker()->randomElement(TaskStatus::cases()),
-        ];
-    }
-
-    /**
-     * @see https://symfony.com/bundles/ZenstruckFoundryBundle/current/index.html#initialization
-     */
-    protected function initialize(): static
-    {
-        return $this
-            // ->afterInstantiate(function(Task $task): void {})
-        ;
+        $tasks = [];
+        for ($i = 0; $i < $count; $i++) {
+            $tasks[] = self::create();
+        }
+        return $tasks;
     }
 }
