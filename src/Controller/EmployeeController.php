@@ -3,7 +3,9 @@
 namespace App\Controller;
 
 use App\Entity\Employee;
+use App\Form\EmployeeType;
 use App\Repository\EmployeeRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,19 +24,45 @@ final class EmployeeController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}/edit', name: 'edit')]
-    public function edit(int $id, EmployeeRepository $employeeRepository, Request $request): Response
+    #[Route('/{id}/edit', name: 'edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    public function edit(Employee $employee, Request $request, EntityManagerInterface $manager): Response
     {
-        $employee = $employeeRepository->find($id);
+        $form = $this->createForm(EmployeeType::class, $employee);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $manager->persist($employee);
+            $manager->flush();
+
+            return $this->redirectToRoute('app_employee_index');
+        }
+
         return $this->render('employee/edit.html.twig', [
-            'employee' => $employee
+            'form' => $form,
+            'employee' => $employee,
         ]);
     }
 
-    #[Route('/{id}/delete', name: 'delete')]
-    public function delete(): Response
+    #[Route('/{id}/delete', name: 'delete', requirements: ['id' => '\d+'])]
+    public function delete(EmployeeRepository $employeeRepository, int $id, EntityManagerInterface $manager): Response
     {
-        return $this->render('employee/delete.html.twig', [
-        ]);
+        $employee = $employeeRepository->find($id);
+        // Vérifier si l'entité existe
+        if (!$employee) {
+            $this->addFlash('warning', 'Employé inconnu.');
+
+            return $this->redirectToRoute('app_employee_index');
+        }
+
+        $manager->remove($employee);
+        $manager->flush();
+        $this->addFlash('success', 'Employé supprimé de la liste.');
+
+        return $this->redirectToRoute('app_employee_index', [
+            'employee' => $employee]);
     }
 }
+
+
+
+

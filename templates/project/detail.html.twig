@@ -29,7 +29,7 @@
                         <p>{{ item.task.description}}</p>
                         <div class="task-infos">
                             <div class="task-deadline">
-                                <i class="fa-regular fa-calendar"></i>
+                                <i class="fa-regular fa-calendar"></i>{{ item.task.formattedDeadline ? item.task.formattedDeadline|date('d-m-Y') : '' }}
                             </div>
                         </div>
                     </a>
@@ -48,7 +48,7 @@
                         <p>{{ item.task.description}}</p>
                         <div class="task-infos">
                             <div class="task-deadline">
-                                <i class="fa-regular fa-calendar"></i>
+                                <i class="fa-regular fa-calendar"></i>{{ item.task.formattedDeadline ? item.task.formattedDeadline|date('d-m-Y') : '' }}
                             </div>
                             <div class="mini-user" title="{{ item.task.holder.firstname }} {{ item.task.holder.name }}">
                                 {{ item.task.holder.initials }}
@@ -70,7 +70,7 @@
                         <p>{{ item.task.description}}</p>
                         <div class="task-infos">
                             <div class="task-deadline">
-                                <i class="fa-regular fa-calendar"></i>
+                                <i class="fa-regular fa-calendar"></i>{{ item.task.formattedDeadline ? item.task.formattedDeadline|date('d-m-Y') : '' }}
                             </div>
                             <div class="mini-user" title="{{ item.task.holder.firstname }} {{ item.task.holder.name }}">
                                 {{ item.task.holder.initials }}
