@@ -32,9 +32,9 @@ final class ProjectController extends AbstractController
         $done = [];
         foreach ($tasks as $task) {
             match ($task->getStatus()) {
-                TaskStatus::ToDo => $todo[] = $task,
-                TaskStatus::Doing => $doing[] = ['task' => $task, 'initials' => $task->getHolder()->getInitials()],
-                TaskStatus::Done => $done[] = ['task' => $task, 'initials' => $task->getHolder()->getInitials()],
+                TaskStatus::ToDo => $todo[] = ['task' => $task, 'holder' => $task->getHolder()],
+                TaskStatus::Doing => $doing[] = ['task' => $task, 'holder' => $task->getHolder(), 'initials' => $task->getHolder()->getInitials()],
+                TaskStatus::Done => $done[] = ['task' => $task, 'holder' => $task->getHolder(), 'initials' => $task->getHolder()->getInitials()],
                 default => null,
             };
         }

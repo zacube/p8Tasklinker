@@ -28,7 +28,7 @@
                 </a>
                 <ul id="main-menu">
                     {{ dump(app.request.attributes.get('_route')) }}
-                    <li class="{{ (app.request.attributes.get('_route') starts with 'app_project' or app.request.attributes.get('_route') == 'app_home') ? 'active' }}">
+                    <li class="{{ (app.request.attributes.get('_route') starts with 'app_project' or app.request.attributes.get('_route') starts with 'app_task' or app.request.attributes.get('_route') == 'app_home') ? 'active' }}">
                         <a href="{{ path('app_project_index') }}">
                             <i class="fa-solid fa-list-check"></i> Projets
                         </a>

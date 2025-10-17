@@ -10,7 +10,7 @@
                 <h1>{{ project.name }}</h1>
                 <div class="user-list">
                     {% for member in team %}
-                    <div class="avatar">{{ member.initials }}</div>
+                    <div class="avatar" title="{{ member.firstname }} {{ member.name }}">{{ member.initials }}</div>
                     {% endfor %}
                 </div>
                 <a class="button" href="projet-edit.html">Modifier</a>
@@ -24,9 +24,9 @@
                 <h2>To Do</h2>
                 <div class="tasks-list">
                     {% for item in todo %}
-                    <a class="task" href="tache.html">
-                        <h3>{{ item.name}}</h3>
-                        <p>{{ item.description}}</p>
+                    <a class="task" href="{{ path('app_task_edit', {id: item.task.id}) }}">
+                        <h3>{{ item.task.name}}</h3>
+                        <p>{{ item.task.description}}</p>
                         <div class="task-infos">
                             <div class="task-deadline">
                                 <i class="fa-regular fa-calendar"></i>
@@ -43,14 +43,14 @@
                 <h2>Doing</h2>
                 <div class="tasks-list">
                     {% for item in doing %}
-                    <a class="task" href="tache.html">
+                    <a class="task" href="{{ path('app_task_edit', {id: item.task.id}) }}">
                         <h3>{{ item.task.name}}</h3>
                         <p>{{ item.task.description}}</p>
                         <div class="task-infos">
                             <div class="task-deadline">
                                 <i class="fa-regular fa-calendar"></i>
                             </div>
-                            <div class="mini-user">
+                            <div class="mini-user" title="{{ item.task.holder.firstname }} {{ item.task.holder.name }}">
                                 {{ item.initials }}
                             </div>
                         </div>
@@ -65,14 +65,14 @@
                 <h2>Done</h2>
                 <div class="tasks-list">
                     {% for item in done %}
-                    <a class="task" href="tache.html">
+                    <a class="task" href="{{ path('app_task_edit', {id: item.task.id}) }}">
                         <h3>{{ item.task.name}}</h3>
                         <p>{{ item.task.description}}</p>
                         <div class="task-infos">
                             <div class="task-deadline">
                                 <i class="fa-regular fa-calendar"></i>
                             </div>
-                            <div class="mini-user">
+                            <div class="mini-user" title="{{ item.task.holder.firstname }} {{ item.task.holder.name }}">
                                 {{ item.initials }}
                             </div>
                         </div>
@@ -86,11 +86,8 @@
         </div>
     </div>
 
-
-
     <pre>
             {{ dump(_context) }}
-
     </pre>
 
 {% endblock %}

@@ -67,6 +67,11 @@ class Task
         return $this->deadline;
     }
 
+    public function getFormattedDeadline(): ?string
+    {
+        return $this->deadline?->format('Y-m-d');
+    }
+
     public function setDeadline(?\DateTime $deadline): static
     {
         $this->deadline = $deadline;
