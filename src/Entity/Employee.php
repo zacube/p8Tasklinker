@@ -90,9 +90,23 @@ class Employee
         return $this;
     }
 
+    public function getInitials(): ?string
+    {
+        $nom = $this->name ?? '';
+        $prenom = $this->firstname ?? '';
+
+        $initials = strtoupper(substr($prenom, 0, 1) . substr($nom, 0, 1));
+
+        return $initials;
+    }
     public function getEntryDate(): ?\DateTimeImmutable
     {
         return $this->entryDate;
+    }
+
+    public function getFormattedEntryDate(): ?string
+    {
+        return $this->entryDate?->format('Y-m-d');
     }
 
     public function setEntryDate(\DateTimeImmutable $entryDate): static
