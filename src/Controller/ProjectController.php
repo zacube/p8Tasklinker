@@ -21,7 +21,7 @@ final class ProjectController extends AbstractController
         ]);
     }
 
-    #[Route('/project/{id}/detail', name: 'app_project_detail')]
+    #[Route('/project/{id}', name: 'app_project_detail')]
     public function detail(int $id, ProjectRepository $projectRepository): Response
     {
         $project = $projectRepository->find($id);
@@ -32,13 +32,13 @@ final class ProjectController extends AbstractController
         $done = [];
         foreach ($tasks as $task) {
             match ($task->getStatus()) {
-                TaskStatus::ToDo => $todo[] = ['task' => $task, 'holder' => $task->getHolder()],
-                TaskStatus::Doing => $doing[] = ['task' => $task, 'holder' => $task->getHolder(), 'initials' => $task->getHolder()->getInitials()],
-                TaskStatus::Done => $done[] = ['task' => $task, 'holder' => $task->getHolder(), 'initials' => $task->getHolder()->getInitials()],
+                TaskStatus::ToDo => $todo[] = ['task' => $task],
+                TaskStatus::Doing => $doing[] = ['task' => $task],
+                TaskStatus::Done => $done[] = ['task' => $task],
                 default => null,
             };
         }
-        $initials = $task->getHolder()->getInitials();
+
 
         return $this->render('project/detail.html.twig', [
             'project' => $project,
@@ -47,7 +47,6 @@ final class ProjectController extends AbstractController
             'todo' => $todo,
             'doing' => $doing,
             'done' => $done,
-            'initials' => $initials
         ]);
     }
 }

@@ -34,7 +34,7 @@
                         </div>
                     </a>
                     {% endfor %}
-                    <a href="tache-add.html" class="task-add">
+                    <a href="{{ path('app_task_new', {'id': project.id}) }}" class="task-add">
                         + Ajouter une tâche
                     </a>
                 </div>
@@ -51,12 +51,12 @@
                                 <i class="fa-regular fa-calendar"></i>
                             </div>
                             <div class="mini-user" title="{{ item.task.holder.firstname }} {{ item.task.holder.name }}">
-                                {{ item.initials }}
+                                {{ item.task.holder.initials }}
                             </div>
                         </div>
                     </a>
                     {% endfor %}
-                    <a href="tache-add.html" class="task-add">
+                    <a href="{{ path('app_task_new', {'id': project.id}) }}" class="task-add">
                         + Ajouter une tâche
                     </a>
                 </div>
@@ -73,12 +73,12 @@
                                 <i class="fa-regular fa-calendar"></i>
                             </div>
                             <div class="mini-user" title="{{ item.task.holder.firstname }} {{ item.task.holder.name }}">
-                                {{ item.initials }}
+                                {{ item.task.holder.initials }}
                             </div>
                         </div>
                     </a>
                     {% endfor %}
-                    <a href="tache-add.html" class="task-add">
+                    <a href="{{ path('app_task_new', {'id': project.id}) }}" class="task-add">
                         + Ajouter une tâche
                     </a>
                 </div>

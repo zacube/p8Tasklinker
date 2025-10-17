@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ project.name }} - {{ task.name }}{{ parent() }}{% endblock %}
+
+{% block body %}
+    <header>
+        <div id="current-user"></div>
+        <div id="title-page">
+            <h1>{{ project.name }} - {{ task.name }}</h1>
+        </div>
+    </header>
+    <div id="content">
+        <form name="tache" method="post">
+            <div><label for="tache_titre" class="required">Titre de la tâche</label><input type="text" id="tache_titre" name="tache[titre]" required="required" value="{{ task.name }}" /></div>
+            <div><label for="tache_description">Description</label><textarea id="tache_description" name="tache[description]">{{ task.description }}</textarea></div>
+            <div class="flex-form">
+                <div><label for="tache_deadline">Date</label><input type="text" id="tache_deadline" name="tache[deadline]" value="{{ task.formattedDeadline }}" /></div>
+                <div>
+                    <label for="tache_statut" >Statut</label>
+                    <input type="text" id="tache_statut" name="tache[statut]" value="{{ task.status.value }}" />
+                </div>
+            </div>
+            <div>
+                <label for="tache_employe">Membre</label>
+                <input type="text" id="tache_employe" name="tache[employe]" value="{{ task.holder.firstname }} {{ task.holder.name }}" />
+
+            </div>
+            <br>
+            <button class="button button-submit">Modifier</button>
+            <a href="{{ path(app_task_delete) }}" class="delete-task">Supprimer la tâche</a>
+        </form>
+    </div>
+
+    <pre>
+            {{ dump() }}
+    </pre>
+{% endblock %}
