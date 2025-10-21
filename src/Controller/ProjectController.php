@@ -2,8 +2,11 @@
 
 namespace App\Controller;
 
+use App\Entity\Project;
 use App\Enum\TaskStatus;
+use App\Form\ProjectType;
 use App\Repository\ProjectRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -20,6 +23,29 @@ final class ProjectController extends AbstractController
             'projects' => $projects
         ]);
     }
+
+    #[Route('project/new', name: 'app_project_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, EntityManagerInterface $manager): Response
+    {
+        $project = new Project();
+        $project->setStatus(true); // on lie la tâche au projet courant
+
+        $form = $this->createForm(ProjectType::class, $project);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $manager->persist($project);
+            $manager->flush();
+
+            return $this->redirectToRoute('app_project_index');
+        }
+
+        return $this->render('project/new.html.twig', [
+            'form' => $form,
+            'project' => $project,
+        ]);
+    }
+
 
     #[Route('/project/{id}', name: 'app_project_detail')]
     public function detail(int $id, ProjectRepository $projectRepository): Response
@@ -38,7 +64,6 @@ final class ProjectController extends AbstractController
                 default => null,
             };
         }
-
 
         return $this->render('project/detail.html.twig', [
             'project' => $project,

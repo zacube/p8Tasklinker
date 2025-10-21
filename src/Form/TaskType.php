@@ -45,6 +45,8 @@ class TaskType extends AbstractType
                 'choice_label' => function (Employee $employee) {
                     return $employee->getFirstname() . ' ' . $employee->getName();
                 },
+                'placeholder' => 'Choisissez un membre', // s’affiche uniquement si aucune valeur n’est sélectionnée
+                'required' => true,
             ]);
     }
 
