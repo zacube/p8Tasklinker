@@ -74,4 +74,30 @@ final class ProjectController extends AbstractController
             'done' => $done,
         ]);
     }
+
+    #[Route('/project/{id}/confirm-delete', name: 'app_project_confirm_delete')]
+    public function confirmDelete(Project $project): Response
+    {
+        return $this->render('project/confirm_delete.html.twig', [
+            'project' => $project,
+        ]);
+    }
+
+    #[Route('project/{id}/delete', name: 'app_project_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function delete(ProjectRepository $projectRepository, int $id, EntityManagerInterface $manager): Response
+    {
+        $project = $projectRepository->find($id);
+        // Vérifier si l'entité existe
+        if (!$project) {
+            $this->addFlash('warning', 'Projet non trouvé.');
+            return $this->redirectToRoute('app_project_index');
+        }
+
+        $manager->remove($project);
+        $manager->flush();
+
+        $this->addFlash('success', 'Projet supprimé avec succès.');
+        return $this->redirectToRoute('app_project_index', [
+            'task' => $project]);
+    }
 }
