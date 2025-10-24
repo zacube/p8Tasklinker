@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier le projet {{ project.name }}{{ parent() }}
+{% endblock %}
+
+{% block body %}
+    <header>
+        <div id="current-user"></div>
+        <div id="title-page">
+            <h1>Modifier le projet {{ project.name }}</h1>
+        </div>
+    </header>
+    <div id="content">
+        {{ form_start(form, { 'action': path('app_project_modify', {id: project.id}), 'method': 'POST'}) }}
+            <div>{{ form_row(form.name) }}</div>
+            <div>{{ form_row(form.team) }}</div>
+            <br>
+            <button class="button button-submit">Continuer</button>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

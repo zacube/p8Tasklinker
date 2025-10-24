@@ -13,7 +13,7 @@
                     <div class="avatar" title="{{ member.firstname }} {{ member.name }}">{{ member.initials }}</div>
                     {% endfor %}
                 </div>
-                <a class="button" href="projet-edit.html">Modifier</a>
+                <a class="button" href="{{ path('app_project_modify', { id: project.id, redirect: app.request.uri }) }}">Modifier</a>
             </div>
         </div>
 

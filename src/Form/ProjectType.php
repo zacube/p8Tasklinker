@@ -20,13 +20,17 @@ class ProjectType extends AbstractType
                 'label' => 'Titre du projet',
             ])
             ->add('team', EntityType::class, [
-                'label' => 'Inviter des membres',
                 'class' => Employee::class,
+                'label' => 'Inviter des membres',
                 'choice_label' => function (Employee $employee) {
                     return $employee->getFirstname() . ' ' . $employee->getName();
                 },
                 'multiple' => true,
+                'expanded' => false,
+                'placeholder' => 'Choisissez des membres',
+                'by_reference' => false,
             ])
+            ->setAttribute('attr', ['autocomplete' => 'off']);
         ;
     }
 

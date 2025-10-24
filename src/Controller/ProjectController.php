@@ -48,9 +48,8 @@ final class ProjectController extends AbstractController
 
 
     #[Route('/project/{id}', name: 'app_project_detail')]
-    public function detail(int $id, ProjectRepository $projectRepository): Response
+    public function detail(Project $project): Response
     {
-        $project = $projectRepository->find($id);
         $team = $project->getTeam();
         $tasks = $project->getTasks();
         $todo = [];
@@ -75,6 +74,26 @@ final class ProjectController extends AbstractController
         ]);
     }
 
+    #[Route('/project/{id}/modify', name: 'app_project_modify')]
+    public function modify(Project $project, Request $request, EntityManagerInterface $manager): Response
+    {
+        $form = $this->createForm(ProjectType::class, $project);
+
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+            $manager->flush(); // inutile de persister : $project existe déjà
+            $this->addFlash('success', 'Projet modifié avec succès.');
+
+            return $this->redirectToRoute('app_project_index');
+        }
+
+        return $this->render('project/modify.html.twig', [
+            'form' => $form->createView(),
+            'project' => $project,
+        ]);
+    }
+
+
     #[Route('/project/{id}/confirm-delete', name: 'app_project_confirm_delete')]
     public function confirmDelete(Project $project): Response
     {
@@ -84,9 +103,8 @@ final class ProjectController extends AbstractController
     }
 
     #[Route('project/{id}/delete', name: 'app_project_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function delete(ProjectRepository $projectRepository, int $id, EntityManagerInterface $manager): Response
+    public function delete(Project $project, EntityManagerInterface $manager): Response
     {
-        $project = $projectRepository->find($id);
         // Vérifier si l'entité existe
         if (!$project) {
             $this->addFlash('warning', 'Projet non trouvé.');
