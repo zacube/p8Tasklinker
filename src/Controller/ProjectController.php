@@ -24,7 +24,7 @@ final class ProjectController extends AbstractController
         ]);
     }
 
-    #[Route('project/new', name: 'app_project_new', methods: ['GET', 'POST'])]
+    #[Route('/project/new', name: 'app_project_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $manager): Response
     {
         $project = new Project();
@@ -66,16 +66,14 @@ final class ProjectController extends AbstractController
 
         return $this->render('project/detail.html.twig', [
             'project' => $project,
-            'team' => $team,
-            'tasks' => $tasks,
             'todo' => $todo,
             'doing' => $doing,
             'done' => $done,
         ]);
     }
 
-    #[Route('/project/{id}/modify', name: 'app_project_modify')]
-    public function modify(Project $project, Request $request, EntityManagerInterface $manager): Response
+    #[Route('/project/{id}/edit', name: 'app_project_edit')]
+    public function edit(Project $project, Request $request, EntityManagerInterface $manager): Response
     {
         $form = $this->createForm(ProjectType::class, $project);
 
@@ -87,7 +85,7 @@ final class ProjectController extends AbstractController
             return $this->redirectToRoute('app_project_index');
         }
 
-        return $this->render('project/modify.html.twig', [
+        return $this->render('project/edit.html.twig', [
             'form' => $form->createView(),
             'project' => $project,
         ]);
@@ -102,7 +100,7 @@ final class ProjectController extends AbstractController
         ]);
     }
 
-    #[Route('project/{id}/delete', name: 'app_project_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[Route('/project/{id}/delete', name: 'app_project_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
     public function delete(Project $project, EntityManagerInterface $manager): Response
     {
         // Vérifier si l'entité existe
@@ -115,7 +113,6 @@ final class ProjectController extends AbstractController
         $manager->flush();
 
         $this->addFlash('success', 'Projet supprimé avec succès.');
-        return $this->redirectToRoute('app_project_index', [
-            'task' => $project]);
+        return $this->redirectToRoute('app_project_index');
     }
 }

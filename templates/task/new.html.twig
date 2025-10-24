@@ -1,5 +1,6 @@
 {% extends 'base.html.twig' %}
 
+
 {% block title %}{% if task.id %}
     Modifier la tâche #{{ task.id }}
 {% else %}
@@ -20,6 +21,7 @@
         </div>
     </header>
     <div id="content">
+        {% set project = task.project %}
         {{ form_start(form, { 'action': task.id ? path('app_task_edit', { id: task.id }) : path('app_task_new',{'id': project.id}), 'method': 'POST'}) }}
             <div>{{ form_row(form.name) }}</div>
             <div>{{ form_row(form.description) }}</div>

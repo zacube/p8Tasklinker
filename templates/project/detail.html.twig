@@ -9,11 +9,11 @@
             <div class="flex-header">
                 <h1>{{ project.name }}</h1>
                 <div class="user-list">
-                    {% for member in team %}
+                    {% for member in project.team %}
                     <div class="avatar" title="{{ member.firstname }} {{ member.name }}">{{ member.initials }}</div>
                     {% endfor %}
                 </div>
-                <a class="button" href="{{ path('app_project_modify', { id: project.id, redirect: app.request.uri }) }}">Modifier</a>
+                <a class="button" href="{{ path('app_project_edit', { id: project.id, redirect: app.request.uri }) }}">Modifier</a>
             </div>
         </div>
 

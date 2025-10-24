@@ -44,22 +44,13 @@ final class EmployeeController extends AbstractController
     }
 
     #[Route('/{id}/delete', name: 'delete', requirements: ['id' => '\d+'])]
-    public function delete(EmployeeRepository $employeeRepository, int $id, EntityManagerInterface $manager): Response
+    public function delete(Employee $employee, EntityManagerInterface $manager): Response
     {
-        $employee = $employeeRepository->find($id);
-        // Vérifier si l'entité existe
-        if (!$employee) {
-            $this->addFlash('warning', 'Employé inconnu.');
-
-            return $this->redirectToRoute('app_employee_index');
-        }
-
         $manager->remove($employee);
         $manager->flush();
         $this->addFlash('success', 'Employé supprimé de la liste.');
 
-        return $this->redirectToRoute('app_employee_index', [
-            'employee' => $employee]);
+        return $this->redirectToRoute('app_employee_index');
     }
 }
 

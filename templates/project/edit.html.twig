@@ -11,7 +11,7 @@
         </div>
     </header>
     <div id="content">
-        {{ form_start(form, { 'action': path('app_project_modify', {id: project.id}), 'method': 'POST'}) }}
+        {{ form_start(form, { 'action': path('app_project_edit', {id: project.id}), 'method': 'POST'}) }}
             <div>{{ form_row(form.name) }}</div>
             <div>{{ form_row(form.team) }}</div>
             <br>
