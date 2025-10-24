@@ -7,6 +7,7 @@ use App\Repository\EmployeeRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: EmployeeRepository::class)]
 class Employee
@@ -17,12 +18,14 @@ class Employee
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: "Veuillez indiquer un nom")]
     private ?string $name = null;
 
     #[ORM\Column(length: 255)]
     private ?string $firstname = null;
 
     #[ORM\Column(length: 255, unique: true)]
+    #[Assert\Email(message: "L'adresse email n'est pas valide")]
     private ?string $email = null;
 
     #[ORM\Column]
@@ -35,12 +38,14 @@ class Employee
      * @var Collection<int, Project>
      */
     #[ORM\ManyToMany(targetEntity: Project::class, mappedBy: 'team')]
+    #[Assert\Valid]
     private Collection $projects;
 
     /**
      * @var Collection<int, Task>
      */
     #[ORM\OneToMany(targetEntity: Task::class, mappedBy: 'holder')]
+    #[Assert\Valid]
     private Collection $tasks;
 
     public function __construct()
