@@ -7,6 +7,7 @@ use App\Enum\TaskStatus;
 use App\Form\ProjectType;
 use App\Repository\ProjectRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,10 +26,12 @@ final class ProjectController extends AbstractController
     }
 
     #[Route('/project/new', name: 'app_project_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $manager): Response
+    public function new(Request $request, EntityManagerInterface $manager, LoggerInterface $logger): Response
     {
         $project = new Project();
-        $project->setStatus(true); // on lie la tâche au projet courant
+        $project->setStatus(true); // on impose un statut au projet courant
+
+        $logger->info('Création d’un nouveau projet', ['project' => $project]);
 
         $form = $this->createForm(ProjectType::class, $project);
         $form->handleRequest($request);
@@ -41,11 +44,10 @@ final class ProjectController extends AbstractController
         }
 
         return $this->render('project/new.html.twig', [
-            'form' => $form,
+            'form' => $form->createView(),
             'project' => $project,
         ]);
     }
-
 
     #[Route('/project/{id}', name: 'app_project_detail')]
     public function detail(Project $project): Response
@@ -85,7 +87,7 @@ final class ProjectController extends AbstractController
             return $this->redirectToRoute('app_project_index');
         }
 
-        return $this->render('project/edit.html.twig', [
+        return $this->render('project/new.html.twig', [
             'form' => $form->createView(),
             'project' => $project,
         ]);
