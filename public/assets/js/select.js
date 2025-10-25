@@ -6,7 +6,7 @@
 // Fonction d'initialisation de Select2
 function initSelect2() {
     $('select[multiple]').select2({
-        placeholder: 'Sélectionnez des options',
+        placeholder: 'Sélectionnez un ou plusieurs membres',
         allowClear: true,
         width: '100%'
     });

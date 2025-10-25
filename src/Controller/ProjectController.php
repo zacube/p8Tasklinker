@@ -40,7 +40,7 @@ final class ProjectController extends AbstractController
             $manager->persist($project);
             $manager->flush();
 
-            return $this->redirectToRoute('app_project_index');
+            return $this->redirectToRoute('app_project_detail', ['id' => $project->getId() ]);
         }
 
         return $this->render('project/new.html.twig', [
