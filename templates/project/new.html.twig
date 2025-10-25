@@ -1,5 +1,9 @@
 {% extends 'base.html.twig' %}
 
+{% block importmap %}
+    {{ parent() }}
+    {{ importmap('select') }}
+{% endblock %}
 {% block title %}
     {% if project.id %}
         Modifier le projet {{ project.name }}
