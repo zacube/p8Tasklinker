@@ -62,10 +62,10 @@ final class TaskController extends AbstractController
     }
 
     #[Route('task/{id}/delete', name: 'app_task_delete', requirements: ['id' => '\d+'])]
-    public function delete(Task $task, EntityManagerInterface $em): Response
+    public function delete(Task $task, EntityManagerInterface $manager): Response
     {
-        $em->remove($task);
-        $em->flush();
+        $manager->remove($task);
+        $manager->flush();
         $this->addFlash('success', 'Tâche supprimée avec succès.');
 
         return $this->redirectToRoute('app_project_detail', [

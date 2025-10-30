@@ -19,7 +19,8 @@ final class ProjectController extends AbstractController
     #[Route('/project', name: 'app_project_index')]
     public function index(ProjectRepository $projectRepository): Response
     {
-        $projects = $projectRepository->findAll();
+        $projects = $projectRepository->findBy(['status' => true]);
+
         return $this->render('project/index.html.twig', [
             'projects' => $projects
         ]);
@@ -29,7 +30,7 @@ final class ProjectController extends AbstractController
     public function new(Request $request, EntityManagerInterface $manager, LoggerInterface $logger): Response
     {
         $project = new Project();
-        $project->setStatus(true); // on impose un statut au projet courant
+        $project->setStatus(true); // on impose un statut au projet courant (false = archivé)
 
         $logger->info('Création d’un nouveau projet', ['project' => $project]);
 
@@ -40,7 +41,7 @@ final class ProjectController extends AbstractController
             $manager->persist($project);
             $manager->flush();
 
-            return $this->redirectToRoute('app_project_detail', ['id' => $project->getId() ]);
+            return $this->redirectToRoute('app_project_detail', ['id' => $project->getId()]);
         }
 
         return $this->render('project/new.html.twig', [
@@ -52,7 +53,6 @@ final class ProjectController extends AbstractController
     #[Route('/project/{id}', name: 'app_project_detail')]
     public function detail(Project $project): Response
     {
-        $team = $project->getTeam();
         $tasks = $project->getTasks();
         $todo = [];
         $doing = [];
@@ -94,27 +94,26 @@ final class ProjectController extends AbstractController
     }
 
 
-    #[Route('/project/{id}/confirm-delete', name: 'app_project_confirm_delete')]
-    public function confirmDelete(Project $project): Response
+    #[Route('/project/{id}/confirm-archive', name: 'app_project_confirm_archive')]
+    public function confirmArchive(Project $project): Response
     {
-        return $this->render('project/confirm_delete.html.twig', [
+        return $this->render('project/confirm_archive.html.twig', [
             'project' => $project,
         ]);
     }
 
-    #[Route('/project/{id}/delete', name: 'app_project_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function delete(Project $project, EntityManagerInterface $manager): Response
+    #[Route('/project/{id}/archive', name: 'app_project_archive', requirements: ['id' => '\d+'], methods: ['POST'])]
+    public function archive(Project $project, EntityManagerInterface $manager): Response
     {
         // Vérifier si l'entité existe
         if (!$project) {
             $this->addFlash('warning', 'Projet non trouvé.');
             return $this->redirectToRoute('app_project_index');
         }
-
-        $manager->remove($project);
+        $project->setStatus(false);
         $manager->flush();
+        $this->addFlash('success', 'Projet archivé !');
 
-        $this->addFlash('success', 'Projet supprimé avec succès.');
         return $this->redirectToRoute('app_project_index');
     }
 }
