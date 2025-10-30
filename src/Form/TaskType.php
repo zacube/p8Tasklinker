@@ -23,12 +23,14 @@ class TaskType extends AbstractType
                 'label' => 'Titre de la tâche'
             ])
             ->add('description', TextareaType::class, [
-                'label' => 'Description'
+                'label' => 'Description',
+                'required' => false,
             ])
             ->add('deadline', DateType::class, [
                 'label' => 'Date',
                 'widget' => 'single_text',
                 'html5' => true,
+                'required' => false,
             ])
             ->add('status', ChoiceType::class, [
                 'label' => 'Statut',
@@ -45,7 +47,7 @@ class TaskType extends AbstractType
                     return $employee->getFirstname() . ' ' . $employee->getName();
                 },
                 'placeholder' => 'Choisissez un membre', // s’affiche uniquement si aucune valeur n’est sélectionnée
-                'required' => true,
+                'required' => false,
             ]);
     }
 
