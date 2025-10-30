@@ -25,7 +25,9 @@ final class TaskController extends AbstractController
             $task->setStatus(TaskStatus::from($status));
         }
 
-        $form = $this->createForm(TaskType::class, $task);
+        $form = $this->createForm(TaskType::class, $task, [
+            'team' => $project->getTeam(), // Passe l'équipe du projet
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -45,7 +47,9 @@ final class TaskController extends AbstractController
     public function edit(Task $task, Request $request, EntityManagerInterface $manager): Response
     {
         $project = $task->getProject();
-        $form = $this->createForm(TaskType::class, $task);
+        $form = $this->createForm(TaskType::class, $task, [
+            'team' => $project->getTeam(), // Passe l'équipe du projet
+        ]);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
