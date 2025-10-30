@@ -5,6 +5,7 @@ namespace App\Controller;
 
 use App\Entity\Project;
 use App\Entity\Task;
+use App\Enum\TaskStatus;
 use App\Form\TaskType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -14,11 +15,15 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class TaskController extends AbstractController
 {
-    #[Route('project/{id}/task/new', name: 'app_task_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, Project $project, EntityManagerInterface $manager): Response
+    #[Route('project/{id}/task/new/{status?}', name: 'app_task_new', methods: ['GET', 'POST'])]
+    public function new(Request $request, Project $project, ?string $status = null, EntityManagerInterface $manager): Response
     {
         $task = new Task();
         $task->setProject($project); // on lie la tâche au projet courant
+        if ($status) {
+            // le statut est défini selon la valeur reçue de l'url,
+            $task->setStatus(TaskStatus::from($status));
+        }
 
         $form = $this->createForm(TaskType::class, $task);
         $form->handleRequest($request);
