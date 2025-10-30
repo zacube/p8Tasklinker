@@ -35,11 +35,16 @@
                     <i class="fa-regular fa-user"></i> Équipe
                 </a>
             </li>
-            {{ dump(app.request.attributes.get('_route')) }}
-            <pre>
-            {{ dump() }}
-            </pre>
         </ul>
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endfor %}
+        <pre>{{ dump(app.request.attributes.get('_route')) }}{{ dump() }}
+        </pre>
     </nav>
     <main>
         {% block body %}{% endblock %}
