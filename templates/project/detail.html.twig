@@ -40,7 +40,7 @@
                             </div>
                         </a>
                     {% endfor %}
-                    <a href="{{ path('app_task_new', {'id': project.id, 'status': 'todo'}) }}" class="task-add">
+                    <a href="{{ path('app_task_new', {'id': project.id, 'status': constant('App\\Enum\\TaskStatus::ToDo').value}) }}" class="task-add">
                         + Ajouter une tâche
                     </a>
                 </div>
@@ -65,7 +65,7 @@
                             </div>
                         </a>
                     {% endfor %}
-                    <a href="{{ path('app_task_new', {'id': project.id, 'status': 'doing'}) }}" class="task-add">
+                    <a href="{{ path('app_task_new', {'id': project.id, 'status': constant('App\\Enum\\TaskStatus::Doing').value}) }}" class="task-add">
                         + Ajouter une tâche
                     </a>
                 </div>
@@ -90,7 +90,7 @@
                             </div>
                         </a>
                     {% endfor %}
-                    <a href="{{ path('app_task_new', {'id': project.id, 'status': 'done'}) }}" class="task-add">
+                    <a href="{{ path('app_task_new', {'id': project.id, 'status': constant('App\\Enum\\TaskStatus::Done').value}) }}" class="task-add">
                         + Ajouter une tâche
                     </a>
                 </div>

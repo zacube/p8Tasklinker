@@ -27,12 +27,10 @@ final class ProjectController extends AbstractController
     }
 
     #[Route('/project/new', name: 'app_project_new', methods: ['GET', 'POST'])]
-    public function new(Request $request, EntityManagerInterface $manager, LoggerInterface $logger): Response
+    public function new(Request $request, EntityManagerInterface $manager): Response
     {
         $project = new Project();
         $project->setStatus(true); // on impose un statut au projet courant (false = archivé)
-
-        $logger->info('Création d’un nouveau projet', ['project' => $project]);
 
         $form = $this->createForm(ProjectType::class, $project);
         $form->handleRequest($request);

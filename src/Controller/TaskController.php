@@ -21,7 +21,7 @@ final class TaskController extends AbstractController
         $task = new Task();
         $task->setProject($project); // on lie la tâche au projet courant
         if ($status) {
-            // le statut est défini selon la valeur reçue de l'url,
+            // le statut est défini selon la valeur reçue via l'url,
             $task->setStatus(TaskStatus::from($status));
         }
 
