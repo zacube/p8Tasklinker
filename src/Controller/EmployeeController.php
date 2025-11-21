@@ -38,7 +38,7 @@ final class EmployeeController extends AbstractController
         }
 
         return $this->render('employee/edit.html.twig', [
-            'form' => $form,
+            'form' => $form->createView(),
             'employee' => $employee,
         ]);
     }

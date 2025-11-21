@@ -38,7 +38,7 @@ final class TaskController extends AbstractController
         }
 
         return $this->render('task/new.html.twig', [
-            'form' => $form,
+            'form' => $form->createView(),
             'task' => $task,
         ]);
     }
