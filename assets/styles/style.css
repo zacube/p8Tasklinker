@@ -529,3 +529,15 @@ form .select2-container--default .select2-selection--multiple .select2-selection
         padding: 13px;
     }
 }
+
+.alert{
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.alert-success{
+    background-color: #c9f489;
+}

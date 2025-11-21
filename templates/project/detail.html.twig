@@ -16,8 +16,14 @@
                 <a class="button" href="{{ path('app_project_edit', { id: project.id}) }}">Modifier</a>
             </div>
         </div>
-
     </header>
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
     <div id="content">
         <div id="tasks-container">
             <div class="task-column">
@@ -40,7 +46,8 @@
                             </div>
                         </a>
                     {% endfor %}
-                    <a href="{{ path('app_task_new', {'id': project.id, 'status': constant('App\\Enum\\TaskStatus::ToDo').value}) }}" class="task-add">
+                    <a href="{{ path('app_task_new', {'id': project.id, 'status': constant('App\\Enum\\TaskStatus::ToDo').value}) }}"
+                       class="task-add">
                         + Ajouter une tâche
                     </a>
                 </div>
@@ -65,7 +72,8 @@
                             </div>
                         </a>
                     {% endfor %}
-                    <a href="{{ path('app_task_new', {'id': project.id, 'status': constant('App\\Enum\\TaskStatus::Doing').value}) }}" class="task-add">
+                    <a href="{{ path('app_task_new', {'id': project.id, 'status': constant('App\\Enum\\TaskStatus::Doing').value}) }}"
+                       class="task-add">
                         + Ajouter une tâche
                     </a>
                 </div>
@@ -90,7 +98,8 @@
                             </div>
                         </a>
                     {% endfor %}
-                    <a href="{{ path('app_task_new', {'id': project.id, 'status': constant('App\\Enum\\TaskStatus::Done').value}) }}" class="task-add">
+                    <a href="{{ path('app_task_new', {'id': project.id, 'status': constant('App\\Enum\\TaskStatus::Done').value}) }}"
+                       class="task-add">
                         + Ajouter une tâche
                     </a>
                 </div>
