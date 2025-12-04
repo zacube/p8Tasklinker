@@ -18,6 +18,10 @@ APP_SECRET=
 
 DATABASE_URL=
 
+## Base de données fournie
+
+A la racine du dossier : p8tasklinker.sql
+
 ### Copyright :
 
 Projet utilisé dans le cadre d'une formation Openclassrooms. 
